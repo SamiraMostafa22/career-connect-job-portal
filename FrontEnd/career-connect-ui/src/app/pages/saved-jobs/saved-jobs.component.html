@@ -1,0 +1,28 @@
+<main class="page">
+  <section class="container">
+    <div class="glass card">
+      <span class="badge purple">Saved Jobs</span>
+      <h1 class="section-title">My Saved Jobs</h1>
+      <p class="section-subtitle">Keep interesting jobs for later.</p>
+    </div>
+
+    <p class="success" *ngIf="message">{{ message }}</p>
+
+    <div class="grid grid-3" style="margin-top: 20px;">
+      <article class="card" *ngFor="let job of jobs">
+        <span class="badge green">{{ job.status }}</span>
+        <h3>{{ job.title }}</h3>
+        <p class="section-subtitle">{{ job.companyName }} · {{ job.location }}</p>
+
+        <div class="actions">
+          <a class="btn btn-primary" [routerLink]="['/jobs', job.jobId]">Details</a>
+          <button class="btn btn-danger" type="button" (click)="remove(job)">Remove</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top: 20px;" *ngIf="jobs.length === 0">
+      No saved jobs yet.
+    </div>
+  </section>
+</main>

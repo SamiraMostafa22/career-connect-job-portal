@@ -1,0 +1,88 @@
+<main class="page">
+  <section class="container">
+    <div class="glass card">
+      <span class="badge purple">Company Area</span>
+      <h1 class="section-title">Company Dashboard</h1>
+      <p class="section-subtitle">Manage posted jobs and review applicant submissions.</p>
+      <div class="actions">
+        <a routerLink="/post-job" class="btn btn-primary">Post New Job</a>
+        <a routerLink="/applications" class="btn btn-outline">View Applications</a>
+      </div>
+    </div>
+
+    <p class="success" *ngIf="message">{{ message }}</p>
+
+    <div class="grid grid-4" style="margin-top: 20px;">
+      <div class="card"><span class="badge">Jobs</span><h2>{{ stats.jobs || 0 }}</h2></div>
+      <div class="card"><span class="badge green">Open</span><h2>{{ stats.openJobs || 0 }}</h2></div>
+      <div class="card"><span class="badge orange">Applications</span><h2>{{ stats.applications || 0 }}</h2></div>
+      <div class="card"><span class="badge purple">Shortlisted</span><h2>{{ stats.shortlisted || 0 }}</h2></div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h2>My Jobs</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Job</th>
+              <th>Location</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let job of jobs">
+              <td>{{ job.title }}</td>
+              <td>{{ job.location }}</td>
+              <td>{{ job.jobType }}</td>
+              <td><span class="badge">{{ job.status }}</span></td>
+              <td>
+                <div class="actions">
+                  <button class="btn btn-success" type="button" (click)="updateJobStatus(job, 'Open')">Open</button>
+                  <button class="btn btn-warning" type="button" (click)="updateJobStatus(job, 'Paused')">Pause</button>
+                  <button class="btn btn-danger" type="button" (click)="updateJobStatus(job, 'Closed')">Close</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h2>Recent Applications</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Applicant</th>
+              <th>Job</th>
+              <th>Status</th>
+              <th>Update Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let app of applications">
+              <td>{{ app.applicantName }}<br><small>{{ app.applicantEmail }}</small></td>
+              <td>{{ app.jobTitle }}</td>
+              <td><span class="badge">{{ app.applicationStatus }}</span></td>
+              <td>
+                <select #statusSelect [value]="app.applicationStatus" (change)="updateApplicationStatus(app.applicationId, statusSelect.value)">
+                  <option>Submitted</option>
+                  <option>Reviewed</option>
+                  <option>Shortlisted</option>
+                  <option>Rejected</option>
+                  <option>Accepted</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>

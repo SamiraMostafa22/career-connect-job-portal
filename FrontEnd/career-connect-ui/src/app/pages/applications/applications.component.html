@@ -1,0 +1,50 @@
+<main class="page">
+  <section class="container">
+    <div class="glass card">
+      <span class="badge">Applications</span>
+      <h1 class="section-title">Job Applications</h1>
+      <p class="section-subtitle">View and manage submitted applications.</p>
+    </div>
+
+    <p class="success" *ngIf="message">{{ message }}</p>
+
+    <div class="card" style="margin-top: 20px;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Applicant</th>
+              <th>Job</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Applied At</th>
+              <th *ngIf="auth.hasRole('Company') || auth.hasRole('Admin')">Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let app of applications">
+              <td>{{ app.applicantName }}<br><small>{{ app.applicantEmail }}</small></td>
+              <td>{{ app.jobTitle }}</td>
+              <td>{{ app.companyName }}</td>
+              <td><span class="badge">{{ app.applicationStatus }}</span></td>
+              <td>{{ app.appliedAt | date:'mediumDate' }}</td>
+              <td *ngIf="auth.hasRole('Company') || auth.hasRole('Admin')">
+                <div class="actions">
+                  <select #statusSelect [value]="app.applicationStatus" (change)="updateStatus(app.applicationId, statusSelect.value)">
+                    <option>Submitted</option>
+                    <option>Reviewed</option>
+                    <option>Shortlisted</option>
+                    <option>Rejected</option>
+                    <option>Accepted</option>
+                  </select>
+
+                  <button class="btn btn-danger" type="button" *ngIf="auth.hasRole('Admin')" (click)="deleteApplication(app.applicationId)">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>

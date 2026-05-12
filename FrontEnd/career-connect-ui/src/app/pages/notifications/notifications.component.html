@@ -1,0 +1,28 @@
+<main class="page">
+  <section class="container">
+    <div class="glass card">
+      <span class="badge">Notifications</span>
+      <h1 class="section-title">My Notifications</h1>
+      <p class="section-subtitle">Keep track of important updates.</p>
+    </div>
+
+    <p class="success" *ngIf="message">{{ message }}</p>
+
+    <div class="grid" style="margin-top: 20px;">
+      <article class="card" *ngFor="let item of notifications">
+        <span class="badge" [class.green]="item.isRead">{{ item.isRead ? 'Read' : 'Unread' }}</span>
+        <h3>{{ item.title }}</h3>
+        <p class="section-subtitle">{{ item.message }}</p>
+
+        <div class="actions">
+          <button class="btn btn-soft" type="button" (click)="read(item)" *ngIf="!item.isRead">Mark as Read</button>
+          <button class="btn btn-danger" type="button" (click)="remove(item)">Delete</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top: 20px;" *ngIf="notifications.length === 0">
+      No notifications.
+    </div>
+  </section>
+</main>

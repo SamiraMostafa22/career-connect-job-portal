@@ -1,0 +1,252 @@
+.hero {
+  min-height: 580px;
+  padding: clamp(30px, 5vw, 68px);
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.hero-content {
+  display: grid;
+  gap: 22px;
+}
+
+.eyebrow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #475569;
+  font-weight: 850;
+  font-size: 13px;
+}
+
+.trust-row span {
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(37, 99, 235, .10);
+}
+
+.hero-visual {
+  min-height: 430px;
+  position: relative;
+}
+
+.floating-card {
+  position: absolute;
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 30px;
+  box-shadow: 0 30px 75px rgba(15, 23, 42, .14);
+  backdrop-filter: blur(18px);
+}
+
+.main-card {
+  inset: 46px 38px auto auto;
+  width: min(420px, 100%);
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.card-head {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+
+.avatar {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  color: white;
+  font-weight: 950;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  box-shadow: 0 16px 32px rgba(37,99,235,.24);
+}
+
+.card-head strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 950;
+}
+
+.card-head small {
+  display: block;
+  color: #64748b;
+  margin-top: 4px;
+  font-weight: 750;
+}
+
+.salary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 950;
+  color: #0f172a;
+}
+
+.progress {
+  height: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.mini-pill {
+  padding: 9px 11px;
+  border-radius: 999px;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.stat-card {
+  width: 160px;
+  padding: 18px;
+}
+
+.stat-card span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 36px;
+  font-weight: 950;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat-one {
+  left: 10px;
+  top: 22px;
+}
+
+.stat-two {
+  right: 0;
+  bottom: 26px;
+}
+
+.stats-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat-box {
+  padding: 22px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(255,255,255,.76);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .08);
+}
+
+.stat-box span {
+  font-size: 26px;
+}
+
+.stat-box strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 36px;
+  font-weight: 950;
+  color: #0f172a;
+}
+
+.stat-box small {
+  color: #64748b;
+  font-weight: 850;
+}
+
+.features {
+  margin-top: 24px;
+}
+
+.feature-card {
+  min-height: 245px;
+}
+
+.icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+  font-size: 28px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 23px;
+  letter-spacing: -.5px;
+}
+
+.card p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-visual {
+    min-height: 420px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main-card {
+    inset: 70px 0 auto 0;
+    width: 100%;
+  }
+
+  .stat-one {
+    left: 0;
+    top: 0;
+  }
+
+  .stat-two {
+    right: 0;
+    bottom: 0;
+  }
+}

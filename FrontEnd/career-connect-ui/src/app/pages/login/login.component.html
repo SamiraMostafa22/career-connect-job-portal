@@ -1,0 +1,44 @@
+<main class="page">
+  <section class="container auth-layout">
+    <div class="glass card auth-hero">
+      <span class="badge purple">🔐 Welcome Back</span>
+      <h1 class="section-title">Login to <span class="gradient-text">CareerConnect</span></h1>
+      <p class="section-subtitle">
+        Choose a demo account to test all roles quickly: Applicant, Company, or Admin.
+      </p>
+
+      <div class="actions">
+        <button class="btn btn-soft" type="button" (click)="quickLogin('Applicant')">Applicant Demo</button>
+        <button class="btn btn-soft" type="button" (click)="quickLogin('Company')">Company Demo</button>
+        <button class="btn btn-soft" type="button" (click)="quickLogin('Admin')">Admin Demo</button>
+      </div>
+    </div>
+
+    <form class="card form auth-form" [formGroup]="form" (ngSubmit)="submit()">
+      <h2>Sign in</h2>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="example@email.com">
+        <span class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">Valid email is required.</span>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="Password">
+        <span class="error" *ngIf="form.controls.password.touched && form.controls.password.invalid">Password is required.</span>
+      </div>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <button class="btn btn-primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+      <p class="section-subtitle">
+        New user?
+        <a routerLink="/register"><strong>Create account</strong></a>
+      </p>
+    </form>
+  </section>
+</main>

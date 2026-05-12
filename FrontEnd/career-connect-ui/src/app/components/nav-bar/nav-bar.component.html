@@ -1,0 +1,64 @@
+<header class="topbar">
+  <div class="container nav-shell">
+    <a routerLink="/" class="brand">
+      <span class="brand-icon">💼</span>
+      <span>
+        <strong>CareerConnect</strong>
+        <small>Job Portal System</small>
+      </span>
+    </a>
+
+    <nav class="links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <span>🏠</span> Home
+      </a>
+      <a routerLink="/jobs" routerLinkActive="active">
+        <span>🔎</span> Jobs
+      </a>
+
+      <a *ngIf="auth.hasRole('Applicant')" routerLink="/applicant-dashboard" routerLinkActive="active">
+        <span>📊</span> Dashboard
+      </a>
+      <a *ngIf="auth.hasRole('Applicant')" routerLink="/saved-jobs" routerLinkActive="active">
+        <span>💙</span> Saved
+      </a>
+
+      <a *ngIf="auth.hasRole('Company')" routerLink="/company-dashboard" routerLinkActive="active">
+        <span>🏢</span> Company
+      </a>
+      <a *ngIf="auth.hasRole('Company')" routerLink="/post-job" routerLinkActive="active">
+        <span>➕</span> Post Job
+      </a>
+
+      <a *ngIf="auth.hasRole('Admin')" routerLink="/admin-dashboard" routerLinkActive="active">
+        <span>🛡️</span> Admin
+      </a>
+
+      <a *ngIf="auth.isLoggedIn()" routerLink="/applications" routerLinkActive="active">
+        <span>📄</span> Applications
+      </a>
+      <a *ngIf="auth.isLoggedIn()" routerLink="/profile" routerLinkActive="active">
+        <span>👤</span> Profile
+      </a>
+      <a *ngIf="auth.isLoggedIn()" routerLink="/notifications" routerLinkActive="active">
+        <span>🔔</span> Notifications
+      </a>
+    </nav>
+
+    <div class="auth-actions">
+      <ng-container *ngIf="auth.getCurrentUser() as user; else guest">
+        <span class="user-avatar">{{ user.fullName.charAt(0) }}</span>
+        <div class="user-info">
+          <strong>{{ user.fullName }}</strong>
+          <small>{{ user.role }}</small>
+        </div>
+        <button class="btn btn-outline" type="button" (click)="logout()">Logout</button>
+      </ng-container>
+
+      <ng-template #guest>
+        <a class="btn btn-outline" routerLink="/login">Login</a>
+        <a class="btn btn-primary" routerLink="/register">Register</a>
+      </ng-template>
+    </div>
+  </div>
+</header>

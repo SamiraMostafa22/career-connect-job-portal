@@ -1,0 +1,44 @@
+<main class="page">
+  <section class="container">
+    <div class="glass card">
+      <span class="badge">Applicant Area</span>
+      <h1 class="section-title">My Dashboard</h1>
+      <p class="section-subtitle">Track applications, saved jobs, and your hiring progress.</p>
+      <div class="actions">
+        <a routerLink="/jobs" class="btn btn-primary">Find Jobs</a>
+        <a routerLink="/saved-jobs" class="btn btn-outline">Saved Jobs</a>
+      </div>
+    </div>
+
+    <div class="grid grid-4" style="margin-top: 20px;">
+      <div class="card"><span class="badge">Applications</span><h2>{{ stats.applications || 0 }}</h2></div>
+      <div class="card"><span class="badge purple">Saved</span><h2>{{ stats.savedJobs || 0 }}</h2></div>
+      <div class="card"><span class="badge orange">Reviewed</span><h2>{{ stats.reviewed || 0 }}</h2></div>
+      <div class="card"><span class="badge green">Accepted</span><h2>{{ stats.accepted || 0 }}</h2></div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h2>Recent Applications</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Job</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Applied At</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let app of applications">
+              <td>{{ app.jobTitle }}</td>
+              <td>{{ app.companyName }}</td>
+              <td><span class="badge">{{ app.applicationStatus }}</span></td>
+              <td>{{ app.appliedAt | date:'mediumDate' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>

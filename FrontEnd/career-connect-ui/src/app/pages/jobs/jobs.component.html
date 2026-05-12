@@ -1,0 +1,81 @@
+<main class="page">
+  <section class="container">
+    <div class="glass filters">
+      <div class="filter-intro">
+        <span class="badge">🔎 Job Search</span>
+        <h1 class="section-title">Explore <span class="gradient-text">Open Jobs</span></h1>
+        <p class="section-subtitle">Search by title, company, location, type, and work mode.</p>
+      </div>
+
+      <form class="form filter-form" [formGroup]="filterForm" (ngSubmit)="loadJobs()">
+        <div class="form-row">
+          <input formControlName="keyword" placeholder="Search keyword, title, company...">
+          <input formControlName="location" placeholder="Location...">
+        </div>
+
+        <div class="form-row">
+          <select formControlName="jobType">
+            <option value="">All job types</option>
+            <option>Full Time</option>
+            <option>Part Time</option>
+            <option>Internship</option>
+            <option>Freelance</option>
+            <option>Contract</option>
+          </select>
+
+          <select formControlName="workMode">
+            <option value="">All work modes</option>
+            <option>Onsite</option>
+            <option>Remote</option>
+            <option>Hybrid</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Search Jobs</button>
+          <button class="btn btn-outline" type="button" (click)="resetFilters()">Reset</button>
+        </div>
+      </form>
+    </div>
+
+    <p class="success" *ngIf="message">{{ message }}</p>
+
+    <div class="results-head">
+      <h2>{{ jobs.length }} Available Jobs</h2>
+      <span class="badge green" *ngIf="!loading">Live from API</span>
+    </div>
+
+    <div class="grid grid-3 job-list">
+      <article class="card job-card" *ngFor="let job of jobs">
+        <div class="job-top">
+          <span class="company-logo">{{ job.companyName.charAt(0) }}</span>
+          <div>
+            <span class="badge green">{{ job.status }}</span>
+            <span class="badge purple">{{ job.workMode }}</span>
+          </div>
+        </div>
+
+        <h3>{{ job.title }}</h3>
+        <p class="company">{{ job.companyName }}</p>
+        <p class="desc">{{ job.description }}</p>
+
+        <div class="meta">
+          <span>📍 {{ job.location }}</span>
+          <span>🕒 {{ job.jobType }}</span>
+          <span *ngIf="job.minSalary || job.maxSalary">💰 {{ job.minSalary || 0 }} - {{ job.maxSalary || 0 }}</span>
+        </div>
+
+        <div class="actions card-actions">
+          <a class="btn btn-primary" [routerLink]="['/jobs', job.jobId]">View Details</a>
+          <button *ngIf="auth.hasRole('Applicant')" class="btn btn-outline" type="button" (click)="saveJob(job)">Save</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="card empty-card" *ngIf="!loading && jobs.length === 0">
+      <span>😢</span>
+      <h3>No jobs found</h3>
+      <p class="section-subtitle">Try changing the search filters.</p>
+    </div>
+  </section>
+</main>

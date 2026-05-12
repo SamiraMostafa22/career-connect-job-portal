@@ -1,0 +1,136 @@
+.filters {
+  padding: 30px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 24px;
+  align-items: end;
+}
+
+.filter-intro {
+  display: grid;
+  gap: 14px;
+}
+
+.filter-form {
+  padding: 18px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.7);
+}
+
+.results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+
+.results-head h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -.6px;
+}
+
+.job-list {
+  margin-top: 18px;
+}
+
+.job-card {
+  display: grid;
+  gap: 13px;
+  min-height: 370px;
+  position: relative;
+  overflow: hidden;
+}
+
+.job-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed, #06b6d4);
+}
+
+.job-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.job-top > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.company-logo {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: white;
+  font-weight: 950;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  box-shadow: 0 16px 30px rgba(37, 99, 235, .20);
+}
+
+.job-card h3 {
+  font-size: 23px;
+  margin: 6px 0 0;
+  letter-spacing: -.5px;
+}
+
+.company {
+  color: #2563eb;
+  font-weight: 950;
+  margin: 0;
+}
+
+.desc {
+  color: #64748b;
+  line-height: 1.65;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta {
+  display: grid;
+  gap: 8px;
+  color: #475569;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 14px;
+  border-radius: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.card-actions {
+  margin-top: auto;
+}
+
+.empty-card {
+  margin-top: 20px;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+
+.empty-card span {
+  font-size: 42px;
+}
+
+@media (max-width: 900px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

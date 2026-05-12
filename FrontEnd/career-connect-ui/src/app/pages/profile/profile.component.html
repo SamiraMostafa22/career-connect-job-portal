@@ -1,0 +1,89 @@
+<main class="page">
+  <section class="container card">
+    <span class="badge purple">Profile</span>
+    <h1 class="section-title">My Profile</h1>
+    <p class="section-subtitle">Update account and profile information.</p>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-row">
+        <div class="field">
+          <label>Full Name</label>
+          <input formControlName="fullName">
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input formControlName="email">
+        </div>
+      </div>
+
+      <ng-container *ngIf="role === 'Applicant'">
+        <div class="form-row">
+          <div class="field">
+            <label>Phone</label>
+            <input formControlName="phone">
+          </div>
+
+          <div class="field">
+            <label>Location</label>
+            <input formControlName="location">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Resume URL</label>
+            <input formControlName="resumeUrl">
+          </div>
+
+          <div class="field">
+            <label>Years of Experience</label>
+            <input type="number" formControlName="yearsOfExperience">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Bio</label>
+          <textarea formControlName="bio"></textarea>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="role === 'Company'">
+        <div class="form-row">
+          <div class="field">
+            <label>Company Name</label>
+            <input formControlName="companyName">
+          </div>
+
+          <div class="field">
+            <label>Industry</label>
+            <input formControlName="industry">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Website</label>
+            <input formControlName="website">
+          </div>
+
+          <div class="field">
+            <label>Logo URL</label>
+            <input formControlName="logoUrl">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Description</label>
+          <textarea formControlName="description"></textarea>
+        </div>
+      </ng-container>
+
+      <p class="success" *ngIf="message">{{ message }}</p>
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <button class="btn btn-primary" type="submit" *ngIf="role !== 'Admin'">Save Changes</button>
+      <p class="section-subtitle" *ngIf="role === 'Admin'">Admin profile editing is disabled in this prototype.</p>
+    </form>
+  </section>
+</main>

@@ -1,0 +1,115 @@
+<main class="page">
+  <section class="container card">
+    <span class="badge purple">Create Account</span>
+    <h1 class="section-title">Join CareerConnect</h1>
+    <p class="section-subtitle">Choose your account type and fill the required information.</p>
+
+    <div class="actions">
+      <button type="button" class="btn" [class.btn-primary]="accountType === 'Applicant'" [class.btn-outline]="accountType !== 'Applicant'" (click)="setType('Applicant')">
+        Applicant
+      </button>
+      <button type="button" class="btn" [class.btn-primary]="accountType === 'Company'" [class.btn-outline]="accountType !== 'Company'" (click)="setType('Company')">
+        Company
+      </button>
+    </div>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-row">
+        <div class="field">
+          <label>Full Name / HR Name</label>
+          <input formControlName="fullName">
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input type="email" formControlName="email">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Password</label>
+          <input type="password" formControlName="password">
+        </div>
+
+        <div class="field">
+          <label>Location</label>
+          <input formControlName="location" placeholder="Cairo, Egypt">
+        </div>
+      </div>
+
+      <ng-container *ngIf="accountType === 'Applicant'">
+        <div class="form-row">
+          <div class="field">
+            <label>Phone</label>
+            <input formControlName="phone">
+          </div>
+
+          <div class="field">
+            <label>Resume URL</label>
+            <input formControlName="resumeUrl">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Years of Experience</label>
+            <input type="number" formControlName="yearsOfExperience">
+          </div>
+
+          <div class="field">
+            <label>Expected Salary</label>
+            <input type="number" formControlName="expectedSalary">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Bio</label>
+          <textarea formControlName="bio"></textarea>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="accountType === 'Company'">
+        <div class="form-row">
+          <div class="field">
+            <label>Company Name</label>
+            <input formControlName="companyName">
+          </div>
+
+          <div class="field">
+            <label>Industry</label>
+            <input formControlName="industry">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Website</label>
+            <input formControlName="website">
+          </div>
+
+          <div class="field">
+            <label>Logo URL</label>
+            <input formControlName="logoUrl">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Company Description</label>
+          <textarea formControlName="description"></textarea>
+        </div>
+      </ng-container>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <button class="btn btn-primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Creating...' : 'Create Account' }}
+      </button>
+
+      <p class="section-subtitle">
+        Already have an account?
+        <a routerLink="/login"><strong>Login</strong></a>
+      </p>
+    </form>
+  </section>
+</main>

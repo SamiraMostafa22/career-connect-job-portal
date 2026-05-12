@@ -1,0 +1,113 @@
+<main class="page">
+  <section class="container hero glass">
+    <div class="hero-content">
+      <div class="eyebrow">
+        <span class="badge purple">Full Stack Project</span>
+        <span class="badge green">Angular + .NET + SQL Server</span>
+      </div>
+
+      <h1 class="section-title">
+        Build your career with <span class="gradient-text">CareerConnect</span>
+      </h1>
+
+      <p class="section-subtitle">
+        A polished job portal for applicants, companies, and admins. Search jobs, save opportunities,
+        submit applications, post vacancies, and manage hiring activity from modern dashboards.
+      </p>
+
+      <div class="actions">
+        <a routerLink="/jobs" class="btn btn-primary">🔎 Explore Jobs</a>
+        <a routerLink="/register" class="btn btn-outline">✨ Create Account</a>
+      </div>
+
+      <div class="trust-row">
+        <span>✅ Role based access</span>
+        <span>✅ Search & filters</span>
+        <span>✅ Dashboards</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-card main-card">
+        <div class="card-head">
+          <span class="avatar">TN</span>
+          <div>
+            <strong>Junior Angular Developer</strong>
+            <small>TechNova Solutions · Hybrid</small>
+          </div>
+        </div>
+
+        <div class="salary-row">
+          <span>$10k - $18k</span>
+          <span class="badge green">Open</span>
+        </div>
+
+        <div class="progress">
+          <span style="width: 72%"></span>
+        </div>
+
+        <div class="actions">
+          <span class="mini-pill">TypeScript</span>
+          <span class="mini-pill">Angular</span>
+          <span class="mini-pill">REST API</span>
+        </div>
+      </div>
+
+      <div class="floating-card stat-card stat-one">
+        <span>Open Jobs</span>
+        <strong>{{ stats.openJobs || 0 }}</strong>
+      </div>
+
+      <div class="floating-card stat-card stat-two">
+        <span>Applications</span>
+        <strong>{{ stats.applications || 0 }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="container stats-grid">
+    <article class="stat-box">
+      <span>👥</span>
+      <strong>{{ stats.users || 0 }}</strong>
+      <small>Total Users</small>
+    </article>
+
+    <article class="stat-box">
+      <span>🏢</span>
+      <strong>{{ stats.companies || 0 }}</strong>
+      <small>Companies</small>
+    </article>
+
+    <article class="stat-box">
+      <span>💼</span>
+      <strong>{{ stats.jobs || 0 }}</strong>
+      <small>Jobs Posted</small>
+    </article>
+
+    <article class="stat-box">
+      <span>📄</span>
+      <strong>{{ stats.applications || 0 }}</strong>
+      <small>Applications</small>
+    </article>
+  </section>
+
+  <section class="container grid grid-3 features">
+    <article class="card feature-card">
+      <span class="icon">👩‍💻</span>
+      <h3>Applicant Experience</h3>
+      <p>Search jobs, view details, save favorite roles, and submit professional applications.</p>
+    </article>
+
+    <article class="card feature-card">
+      <span class="icon">🏢</span>
+      <h3>Company Dashboard</h3>
+      <p>Post jobs, pause or close listings, and review applications using an organized dashboard.</p>
+    </article>
+
+    <article class="card feature-card">
+      <span class="icon">📊</span>
+      <h3>Admin Overview</h3>
+      <p>Monitor users, jobs, applications, saved jobs, and platform activity in one place.</p>
+    </article>
+  </section>
+</main>

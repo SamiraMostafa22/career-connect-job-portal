@@ -1,0 +1,61 @@
+<main class="page">
+  <section class="container" *ngIf="job; else notFound">
+    <a routerLink="/jobs" class="badge">← Back to jobs</a>
+
+    <div class="glass card">
+      <span class="badge green">{{ job.status }}</span>
+      <h1 class="section-title">{{ job.title }}</h1>
+      <p class="section-subtitle">
+        {{ job.companyName }} · {{ job.location }} · {{ job.jobType }} · {{ job.workMode }}
+      </p>
+
+      <div class="actions">
+        <button class="btn btn-outline" type="button" *ngIf="auth.hasRole('Applicant')" (click)="saveJob()">Save Job</button>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top: 22px;">
+      <article class="card">
+        <h2>Job Description</h2>
+        <p class="section-subtitle">{{ job.description }}</p>
+
+        <h3>Responsibilities</h3>
+        <p>{{ job.responsibilities || 'Not specified' }}</p>
+
+        <h3>Qualifications</h3>
+        <p>{{ job.qualifications || 'Not specified' }}</p>
+
+        <h3>Benefits</h3>
+        <p>{{ job.benefits || 'Not specified' }}</p>
+      </article>
+
+      <article class="card">
+        <h2>Apply for this job</h2>
+
+        <form class="form" [formGroup]="applyForm" (ngSubmit)="apply()">
+          <div class="field">
+            <label>Cover Letter</label>
+            <textarea formControlName="coverLetter" placeholder="Why are you a good fit?"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Resume URL</label>
+            <input formControlName="resumeUrl" placeholder="https://...">
+          </div>
+
+          <p class="success" *ngIf="message">{{ message }}</p>
+          <p class="error" *ngIf="error">{{ error }}</p>
+
+          <button class="btn btn-primary" type="submit" *ngIf="auth.hasRole('Applicant')">Submit Application</button>
+          <a class="btn btn-outline" routerLink="/login" *ngIf="!auth.isLoggedIn()">Login to Apply</a>
+        </form>
+      </article>
+    </div>
+  </section>
+
+  <ng-template #notFound>
+    <section class="container card">
+      <p class="error">{{ error || 'Loading job...' }}</p>
+    </section>
+  </ng-template>
+</main>

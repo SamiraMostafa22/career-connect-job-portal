@@ -1,0 +1,22 @@
+# Angular
+node_modules/
+dist/
+.angular/
+.vscode/
+npm-debug.log
+package-lock.json
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+appsettings.Production.json

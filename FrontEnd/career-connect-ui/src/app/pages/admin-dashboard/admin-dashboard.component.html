@@ -1,0 +1,50 @@
+<main class="page">
+  <section class="container">
+    <div class="glass card">
+      <span class="badge red">Admin Area</span>
+      <h1 class="section-title">Platform Overview</h1>
+      <p class="section-subtitle">Monitor the system activity and key numbers.</p>
+    </div>
+
+    <div class="grid grid-4" style="margin-top: 20px;">
+      <div class="card"><span class="badge">Users</span><h2>{{ stats.users || 0 }}</h2></div>
+      <div class="card"><span class="badge purple">Companies</span><h2>{{ stats.companies || 0 }}</h2></div>
+      <div class="card"><span class="badge green">Jobs</span><h2>{{ stats.jobs || 0 }}</h2></div>
+      <div class="card"><span class="badge orange">Applications</span><h2>{{ stats.applications || 0 }}</h2></div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top: 20px;">
+      <div class="card">
+        <h2>Latest Jobs</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Job</th><th>Company</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let job of jobs.slice(0, 6)">
+                <td>{{ job.title }}</td>
+                <td>{{ job.companyName }}</td>
+                <td><span class="badge">{{ job.status }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Latest Applications</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Applicant</th><th>Job</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let app of applications.slice(0, 6)">
+                <td>{{ app.applicantName }}</td>
+                <td>{{ app.jobTitle }}</td>
+                <td><span class="badge">{{ app.applicationStatus }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
